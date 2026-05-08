@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — La Bella Cucina</title>
+
+  <meta name="description" content="Explore the full menu at La Bella Cucina. Starters, mains, desserts, and drinks crafted by our award-winning chefs." />
+
+  <link rel="stylesheet" href="../cssFile/globalStyles.css" />
+  <link rel="stylesheet" href="../cssFile/menu.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="booking.html">Book a Table</a></li>
+    </ul>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="menu-header">
+    <span class="section-label">Discover the Taste</span>
+
+    <h1>Our Menu</h1>
+
+    <div class="divider"></div>
+
+    <p class="menu-header-text">
+      Every dish is crafted fresh daily using the finest seasonal ingredients.
+      Filter by category to find your perfect meal.
+    </p>
+  </div>
+
+  <div class="page menu-page">
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" id="menuFilterTabs">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="starters">🥗 Starters</button>
+      <button data-filter="mains">🍽 Mains</button>
+      <button data-filter="pasta">🍝 Pasta</button>
+      <button data-filter="seafood">🐟 Seafood</button>
+      <button data-filter="desserts">🍰 Desserts</button>
+      <button data-filter="drinks">🍷 Drinks</button>
+    </div>
+
+    <!-- MENU GRID -->
+    <div class="card-container" id="menuGrid">
+
+      <!-- STARTERS -->
+      <div class="card menu-card" data-category="starters">
+        <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=400&q=80" alt="Bruschetta" />
+        <div class="card-body">
+          <h3>Classic Bruschetta</h3>
+          <p>Grilled sourdough topped with vine tomatoes, basil, garlic oil and balsamic.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$12</span>
+          <span class="badge badge-green">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="card menu-card" data-category="starters">
+        <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&q=80" alt="Soup" />
+        <div class="card-body">
+          <h3>French Onion Soup</h3>
+          <p>Slow caramelized onions in rich broth with gruyère toast.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$14</span>
+          <span class="badge badge-yellow">Chef's Pick</span>
+        </div>
+      </div>
+
+      <!-- MAINS -->
+      <div class="card menu-card" data-category="mains">
+        <img src="../sources/food_burger.png" alt="Wagyu Burger" />
+        <div class="card-body">
+          <h3>Signature Wagyu Burger</h3>
+          <p>Premium wagyu beef, cheddar, truffle aioli, brioche bun, fries.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$28</span>
+          <span class="badge badge-yellow">Popular</span>
+        </div>
+      </div>
+
+      <div class="card menu-card" data-category="mains">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80" alt="Ribeye Steak" />
+        <div class="card-body">
+          <h3>Ribeye Steak</h3>
+          <p>12oz dry-aged ribeye, herb butter, garlic mash, vegetables.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$52</span>
+          <span class="badge badge-red">Signature</span>
+        </div>
+      </div>
+
+      <!-- PASTA -->
+      <div class="card menu-card" data-category="pasta">
+        <img src="../sources/food_pasta.png" alt="Carbonara" />
+        <div class="card-body">
+          <h3>Truffle Carbonara</h3>
+          <p>Tagliatelle, pancetta, egg yolk, pecorino, black truffle.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$24</span>
+          <span class="badge badge-yellow">Chef's Pick</span>
+        </div>
+      </div>
+
+      <!-- SEAFOOD -->
+      <div class="card menu-card" data-category="seafood">
+        <img src="../sources/food_salmon.png" alt="Salmon" />
+        <div class="card-body">
+          <h3>Atlantic Grilled Salmon</h3>
+          <p>Lemon butter sauce, asparagus, capers.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$36</span>
+          <span class="badge badge-green">Gluten Free</span>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="card menu-card" data-category="desserts">
+        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=80" alt="Lava Cake" />
+        <div class="card-body">
+          <h3>Chocolate Lava Cake</h3>
+          <p>Molten chocolate center, vanilla ice cream.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">$14</span>
+          <span class="badge badge-red">Must Try</span>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="card menu-card" data-category="drinks">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt="Cocktail" />
+        <div class="card-body">
+          <h3>Signature Cocktails</h3>
+          <p>Crafted by expert mixologists.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">From $14</span>
+          <span class="badge badge-green">Bar Menu</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Crafting unforgettable dining experiences since 1998.</p>
+      </div>
+
+      <div>
+        <h2>Quick Links</h2>
+        <a href="../index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="booking.html">Book a Table</a>
+      </div>
+
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Mon–Thu: 12pm – 10pm</p>
+        <p>Fri–Sat: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../jsFile/jsFunctions.js"></script>
+
+</body>
+</html>

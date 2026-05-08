@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Table — La Bella Cucina</title>
+
+  <meta
+    name="description"
+    content="Reserve your table at La Bella Cucina. Easy online booking for groups, romantic dinners, and special occasions."
+  />
+
+  <link rel="stylesheet" href="../cssFile/globalStyles.css" />
+  <link rel="stylesheet" href="../cssFile/booking.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="booking.html" class="active">Book a Table</a></li>
+    </ul>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="booking-header">
+    <span class="section-label">Make a Reservation</span>
+
+    <h1>Book Your Table</h1>
+
+    <div class="divider"></div>
+
+    <p class="booking-header-text">
+      Secure your seat for a memorable dining experience.
+      We confirm all reservations within 2 hours.
+    </p>
+  </div>
+
+  <div class="page booking-page">
+
+    <!-- BOOKING FORM -->
+    <div class="form-container" id="bookingFormContainer">
+
+      <h2 class="reservation-title">Reservation Details</h2>
+
+      <form id="bookingForm" novalidate>
+
+        <div class="flex-row">
+
+          <div class="flex-item">
+            <label for="guestFirstName">First Name</label>
+            <input
+              type="text"
+              id="guestFirstName"
+              name="firstName"
+              placeholder="John"
+              required
+            />
+          </div>
+
+          <div class="flex-item">
+            <label for="guestLastName">Last Name</label>
+            <input
+              type="text"
+              id="guestLastName"
+              name="lastName"
+              placeholder="Doe"
+              required
+            />
+          </div>
+
+        </div>
+
+        <div>
+          <label for="guestEmail">Email Address</label>
+
+          <input
+            type="email"
+            id="guestEmail"
+            name="email"
+            placeholder="john@example.com"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="guestPhone">Phone Number</label>
+
+          <input
+            type="tel"
+            id="guestPhone"
+            name="phone"
+            placeholder="+1 (555) 000-0000"
+          />
+        </div>
+
+        <div class="flex-row">
+
+          <div class="date-time-item">
+            <label for="bookingDate">Date</label>
+            <input type="date" id="bookingDate" name="date" required />
+          </div>
+
+          <div class="date-time-item">
+            <label for="bookingTime">Time</label>
+
+            <div class="select-container">
+              <select id="bookingTime" name="time" required>
+                <option value="">Select time</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="13:30">1:30 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+          <label for="guestCount">Number of Guests</label>
+
+          <div class="select-container">
+            <select id="guestCount" name="guests" required>
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7+">7+ Guests (large party)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="occasionType">Special Occasion</label>
+
+          <div class="select-container">
+            <select id="occasionType" name="occasion">
+              <option value="">None</option>
+              <option value="birthday">🎂 Birthday</option>
+              <option value="anniversary">💍 Anniversary</option>
+              <option value="date">❤️ Romantic Date</option>
+              <option value="business">💼 Business Dinner</option>
+              <option value="other">🎉 Other Celebration</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="specialRequests">Special Requests</label>
+
+          <textarea
+            id="specialRequests"
+            name="requests"
+            placeholder="Dietary requirements, seating preferences, allergies..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submitBookingBtn">
+          Confirm Reservation
+        </button>
+
+      </form>
+    </div>
+
+    <!-- RESERVATIONS TABLE -->
+    <div class="booking-summary">
+
+      <div class="text-center">
+
+        <span class="section-label">Recent Reservations</span>
+
+        <h2>Today's Booking Summary</h2>
+
+        <div class="divider"></div>
+
+      </div>
+
+      <div class="table-container">
+
+        <table id="bookingsTable" class="booking-table">
+
+          <thead>
+            <tr>
+              <th>Guest Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Guests</th>
+              <th>Occasion</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Sarah Mitchell</td>
+              <td>2025-05-10</td>
+              <td>7:00 PM</td>
+              <td>2</td>
+              <td>Anniversary 💍</td>
+              <td><span class="badge badge-green">Confirmed</span></td>
+            </tr>
+
+            <tr>
+              <td>James Thornton</td>
+              <td>2025-05-10</td>
+              <td>8:00 PM</td>
+              <td>4</td>
+              <td>Birthday 🎂</td>
+              <td><span class="badge badge-green">Confirmed</span></td>
+            </tr>
+
+            <tr>
+              <td>Elena Rossi</td>
+              <td>2025-05-10</td>
+              <td>6:30 PM</td>
+              <td>6</td>
+              <td>Business 💼</td>
+              <td><span class="badge badge-yellow">Pending</span></td>
+            </tr>
+
+            <tr>
+              <td>Michael Chen</td>
+              <td>2025-05-11</td>
+              <td>7:30 PM</td>
+              <td>2</td>
+              <td>Romantic Date ❤️</td>
+              <td><span class="badge badge-green">Confirmed</span></td>
+            </tr>
+
+            <tr>
+              <td>Priya Sharma</td>
+              <td>2025-05-11</td>
+              <td>12:00 PM</td>
+              <td>3</td>
+              <td>—</td>
+              <td><span class="badge badge-red">Cancelled</span></td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-container">
+
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Reserve your table and enjoy a world-class dining experience.</p>
+      </div>
+
+      <div>
+        <h2>Quick Links</h2>
+        <a href="../index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="booking.html">Book a Table</a>
+      </div>
+
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Mon–Thu: 12pm – 10pm</p>
+        <p>Fri–Sat: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+
+  </footer>
+
+  <script src="../jsFile/jsFunctions.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — La Bella Cucina</title>
+
+  <meta name="description" content="Photo gallery of La Bella Cucina. Explore our restaurant interior, stunning dishes, and memorable moments." />
+
+  <link rel="stylesheet" href="../cssFile/globalStyles.css" />
+  <link rel="stylesheet" href="../cssFile/gallery.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="booking.html">Book a Table</a></li>
+    </ul>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="gallery-header">
+    <span class="section-label">Visual Journey</span>
+
+    <h1>Our Gallery</h1>
+
+    <div class="divider"></div>
+
+    <p class="gallery-header-text">
+      From exquisite plating to our warm dining spaces — a glimpse into the world of La Bella Cucina.
+    </p>
+  </div>
+
+  <div class="page gallery-page">
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" id="galleryFilterTabs">
+      <button data-filter="all" class="active">All Photos</button>
+      <button data-filter="food">🍽 Food</button>
+      <button data-filter="ambiance">🕯 Ambiance</button>
+      <button data-filter="team">👨‍🍳 Our Team</button>
+    </div>
+
+    <!-- GALLERY GRID -->
+    <div class="gallery-container" id="galleryGrid">
+
+      <div class="gallery-item" data-category="food">
+        <img src="../sources/food_salmon.png" alt="Grilled Salmon" />
+        <div class="gallery-overlay"><span>Atlantic Grilled Salmon</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="food">
+        <img src="../sources/food_burger.png" alt="Wagyu Burger" />
+        <div class="gallery-overlay"><span>Signature Wagyu Burger</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="food">
+        <img src="../sources/food_pasta.png" alt="Truffle Carbonara" />
+        <div class="gallery-overlay"><span>Truffle Carbonara</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="food">
+        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80" alt="Chocolate Lava Cake" />
+        <div class="gallery-overlay"><span>Chocolate Lava Cake</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="food">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" alt="Ribeye Steak" />
+        <div class="gallery-overlay"><span>Dry-Aged Ribeye Steak</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="food">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Fresh Salad" />
+        <div class="gallery-overlay"><span>Garden Fresh Salad</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="ambiance">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant Interior" />
+        <div class="gallery-overlay"><span>Our Dining Room</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="ambiance">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Elegant Atmosphere" />
+        <div class="gallery-overlay"><span>Evening Ambiance</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="ambiance">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Bar Area" />
+        <div class="gallery-overlay"><span>The Wine Bar</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="team">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef at work" />
+        <div class="gallery-overlay"><span>Chef Marco at Work</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="team">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Kitchen Team" />
+        <div class="gallery-overlay"><span>Our Kitchen Brigade</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="team">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Service Team" />
+        <div class="gallery-overlay"><span>Front of House Team</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Every image tells a story of passion, craft, and hospitality.</p>
+      </div>
+
+      <div>
+        <h2>Quick Links</h2>
+        <a href="../index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="booking.html">Book a Table</a>
+      </div>
+
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Mon–Thu: 12pm – 10pm</p>
+        <p>Fri–Sat: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../jsFile/jsFunctions.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('#galleryFilterTabs button');
+      const items = document.querySelectorAll('.gallery-item');
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+
+          tabs.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+
+          items.forEach(item => {
+            item.style.display =
+              (filter === 'all' || item.dataset.category === filter)
+                ? ''
+                : 'none';
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

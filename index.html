@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bella Cucina — Fine Dining Restaurant</title>
+  <meta name="description" content="La Bella Cucina — award-winning fine dining in the heart of the city. Exquisite cuisine, warm ambiance, unforgettable experiences." />
+  <link rel="stylesheet" href="cssFile/globalStyles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="mainNav">
+    <a href="index.html" id="navLogo">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul id="navMenu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/menu.html">Menu</a></li>
+      <li><a href="pages/gallery.html">Gallery</a></li>
+      <li><a href="pages/reviews.html">Reviews</a></li>
+      <li><a href="pages/booking.html">Book a Table</a></li>
+    </ul>
+
+    <button id="darkModeToggle">🌙</button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="section-label">Welcome to La Bella Cucina</span>
+
+      <h1>Where Every Bite Tells a Story</h1>
+
+      <p>
+        Award-winning fine dining crafted with passion, tradition, and the finest
+        seasonal ingredients. An experience your senses will never forget.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="pages/booking.html">
+          <button id="heroBookBtn">Reserve a Table</button>
+        </a>
+
+        <a href="pages/menu.html" class="link-button" id="heroMenuLink">
+          Explore Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="page" id="features">
+    <div class="text-center">
+      <span class="section-label">Why Choose Us</span>
+      <h2>A Dining Experience Like No Other</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="features-section">
+      <div class="feature-item" id="feat1">
+        <span class="feature-icon">👨‍🍳</span>
+        <h3>Master Chefs</h3>
+        <p>Our Michelin-starred chefs bring decades of expertise to every plate they craft.</p>
+      </div>
+
+      <div class="feature-item" id="feat2">
+        <span class="feature-icon">🌿</span>
+        <h3>Fresh Ingredients</h3>
+        <p>We source only locally-grown, seasonal produce and premium imported delicacies.</p>
+      </div>
+
+      <div class="feature-item" id="feat3">
+        <span class="feature-icon">🍷</span>
+        <h3>Fine Wine Selection</h3>
+        <p>Curated cellar of over 200 wines, perfectly paired with our seasonal menu.</p>
+      </div>
+
+      <div class="feature-item" id="feat4">
+        <span class="feature-icon">🕯️</span>
+        <h3>Elegant Ambiance</h3>
+        <p>Warm candlelit tables, live piano music — romance woven into every detail.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="page" id="featuredDishes">
+    <div class="text-center">
+      <span class="section-label">Chef's Picks</span>
+      <h2>Featured Dishes</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card-container">
+
+      <div class="card" id="dishCard1">
+        <img src="sources/food_burger.png" alt="Gourmet Burger" />
+
+        <div class="card-body">
+          <h3>Signature Wagyu Burger</h3>
+          <p>Premium wagyu beef, aged cheddar, truffle aioli on a toasted brioche bun.</p>
+        </div>
+
+        <div class="card-footer">
+          <span class="price">$28</span>
+          <a href="pages/menu.html" id="dishLink1">View Menu →</a>
+        </div>
+      </div>
+
+      <div class="card" id="dishCard2">
+        <img src="sources/food_salmon.png" alt="Grilled Salmon" />
+
+        <div class="card-body">
+          <h3>Atlantic Grilled Salmon</h3>
+          <p>Pan-seared salmon, lemon butter sauce, asparagus and caperberry garnish.</p>
+        </div>
+
+        <div class="card-footer">
+          <span class="price">$36</span>
+          <a href="pages/menu.html" id="dishLink2">View Menu →</a>
+        </div>
+      </div>
+
+      <div class="card" id="dishCard3">
+        <img src="sources/food_pasta.png" alt="Creamy Pasta" />
+
+        <div class="card-body">
+          <h3>Truffle Carbonara</h3>
+          <p>Handmade tagliatelle, smoked pancetta, egg yolk, aged pecorino, black truffle.</p>
+        </div>
+
+        <div class="card-footer">
+          <span class="price">$24</span>
+          <a href="pages/menu.html" id="dishLink3">View Menu →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="page" id="aboutSection">
+
+    <div class="about-wrapper">
+
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+
+        <h2>Passion on Every Plate Since 1998</h2>
+
+        <div class="divider about-divider"></div>
+
+        <p>
+          La Bella Cucina was born from a dream — to bring the soulful flavors
+          of Italian and Mediterranean cuisine to life in an unforgettable setting.
+        </p>
+
+        <p>
+          Our kitchen team sources ingredients daily from local farms and artisan
+          suppliers, ensuring that every dish on your table is at its absolute freshest and finest.
+        </p>
+
+        <a href="pages/booking.html">
+          <button id="aboutBookBtn">Reserve Your Table</button>
+        </a>
+      </div>
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"
+          alt="Restaurant Interior"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="mainFooter">
+    <div class="footer-container">
+
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Fine dining experience crafted with love. Where every meal becomes a cherished memory.</p>
+      </div>
+
+      <div>
+        <h2>Quick Links</h2>
+        <a href="index.html">Home</a>
+        <a href="pages/menu.html">Our Menu</a>
+        <a href="pages/gallery.html">Gallery</a>
+        <a href="pages/reviews.html">Reviews</a>
+        <a href="pages/booking.html">Book a Table</a>
+      </div>
+
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Monday – Thursday: 12pm – 10pm</p>
+        <p>Friday – Saturday: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane, Culinary District</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="jsFile/jsFunctions.js"></script>
+</body>
+</html>

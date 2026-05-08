@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Reviews — La Bella Cucina</title>
+
+  <meta name="description" content="Read what our guests say about La Bella Cucina. Authentic customer reviews and ratings from our beloved diners." />
+
+  <link rel="stylesheet" href="../cssFile/globalStyles.css" />
+  <link rel="stylesheet" href="../cssFile/reviews.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html" class="active">Reviews</a></li>
+      <li><a href="booking.html">Book a Table</a></li>
+    </ul>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="reviews-header">
+    <span class="section-label">What Our Guests Say</span>
+
+    <h1>Customer Reviews</h1>
+
+    <div class="divider"></div>
+
+    <p class="reviews-header-text">
+      Real reviews from our wonderful guests. We cherish every visit and every word of feedback.
+    </p>
+  </div>
+
+  <div class="page reviews-page">
+
+    <!-- STATS -->
+    <div class="features-section reviews-stats">
+
+      <div class="feature-item">
+        <span class="feature-icon large">⭐</span>
+        <h3 class="stat-number">4.9 / 5</h3>
+        <p>Overall Rating</p>
+      </div>
+
+      <div class="feature-item">
+        <span class="feature-icon large">💬</span>
+        <h3 class="stat-number">1,248</h3>
+        <p>Total Reviews</p>
+      </div>
+
+      <div class="feature-item">
+        <span class="feature-icon large">👍</span>
+        <h3 class="stat-number">98%</h3>
+        <p>Would Recommend</p>
+      </div>
+
+      <div class="feature-item">
+        <span class="feature-icon large">🔁</span>
+        <h3 class="stat-number">87%</h3>
+        <p>Return Guests</p>
+      </div>
+
+    </div>
+
+    <!-- FEATURED REVIEWS -->
+    <div class="text-center">
+      <span class="section-label">Featured Reviews</span>
+      <h2>What Guests Are Saying</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="card-container">
+
+      <div class="card review-card">
+        <div class="card-body">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">
+            "An absolutely magical evening. The truffle carbonara was out of this world!"
+          </p>
+          <div class="reviewer-info">
+            <div class="avatar">SM</div>
+            <div>
+              <h4>Sarah Mitchell</h4>
+              <p>Anniversary Dinner · May 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <div class="card-body">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">
+            "Best ribeye I've ever had. Excellent wine pairing."
+          </p>
+          <div class="reviewer-info">
+            <div class="avatar">JT</div>
+            <div>
+              <h4>James Thornton</h4>
+              <p>Business Dinner · April 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <div class="card-body">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">
+            "Perfect romantic dinner. Salmon and dessert were amazing."
+          </p>
+          <div class="reviewer-info">
+            <div class="avatar">ER</div>
+            <div>
+              <h4>Elena Rossi</h4>
+              <p>Date Night · April 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form-section">
+
+      <div class="text-center">
+        <span class="section-label">Share Your Experience</span>
+        <h2>Leave a Review</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="form-container">
+
+        <form id="reviewForm">
+
+          <label>Your Name</label>
+          <input type="text" id="reviewName" required />
+
+          <label>Email Address</label>
+          <input type="email" id="reviewEmail" />
+
+          <label>Your Rating</label>
+          <div class="select-container">
+            <select id="reviewRating">
+              <option value="5">★★★★★ — Excellent</option>
+              <option value="4">★★★★☆ — Very Good</option>
+              <option value="3">★★★☆☆ — Good</option>
+              <option value="2">★★☆☆☆ — Fair</option>
+              <option value="1">★☆☆☆☆ — Poor</option>
+            </select>
+          </div>
+
+          <label>Your Review</label>
+          <textarea id="reviewText" required></textarea>
+
+          <button type="submit">Submit Review</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Your feedback drives us to be better every day.</p>
+      </div>
+
+      <div>
+        <h2>Quick Links</h2>
+        <a href="../index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="booking.html">Book a Table</a>
+      </div>
+
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Mon–Thu: 12pm – 10pm</p>
+        <p>Fri–Sat: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../jsFile/jsFunctions.js"></script>
+
+</body>
+</html>
