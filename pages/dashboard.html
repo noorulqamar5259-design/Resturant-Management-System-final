@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Dashboard — La Bella Cucina</title>
+  <meta name="description" content="Admin stock dashboard for La Bella Cucina. Monitor inventory, manage stock levels, and keep operations running smoothly." />
+  <link rel="stylesheet" href="../cssFile/globalStyles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html">🍽 La Bella Cucina</a>
+
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="booking.html">Book a Table</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+
+    <button id="darkModeToggle" class="dark-btn">🌙</button>
+  </nav>
+
+  <!-- DASHBOARD HEADER -->
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div>
+        <span class="section-label">Admin Panel</span>
+        <h1>Stock Dashboard</h1>
+        <p class="dash-subtitle">Monitor inventory, manage stock levels, and keep operations running smoothly.</p>
+      </div>
+      <div class="dash-header-meta">
+        <span class="dash-time" id="dashClock"></span>
+        <span class="dash-date" id="dashDate"></span>
+        <span class="badge badge-green" id="dashStatusBadge">● System Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI STATS -->
+  <section class="dash-section">
+    <div class="kpi-grid">
+      <div class="kpi-card" id="kpiTotalItems">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-info">
+          <span class="kpi-value" id="kpiTotalVal">10</span>
+          <span class="kpi-label">Total Stock Items</span>
+        </div>
+        <div class="kpi-trend kpi-up">↑ Updated live</div>
+      </div>
+      <div class="kpi-card" id="kpiLowStock">
+        <div class="kpi-icon">⚠️</div>
+        <div class="kpi-info">
+          <span class="kpi-value kpi-warn" id="kpiLowVal">0</span>
+          <span class="kpi-label">Low Stock Alerts</span>
+        </div>
+        <div class="kpi-trend kpi-down">↓ Needs reorder</div>
+      </div>
+      <div class="kpi-card" id="kpiCategories">
+        <div class="kpi-icon">🗂️</div>
+        <div class="kpi-info">
+          <span class="kpi-value" id="kpiCatVal">0</span>
+          <span class="kpi-label">Categories</span>
+        </div>
+        <div class="kpi-trend kpi-up">↑ Well organised</div>
+      </div>
+      <div class="kpi-card" id="kpiStockValue">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-info">
+          <span class="kpi-value" id="kpiValueVal">$0</span>
+          <span class="kpi-label">Total Stock Value</span>
+        </div>
+        <div class="kpi-trend kpi-up">↑ Updated live</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION CARDS -->
+  <section class="dash-section">
+    <div class="text-center dash-section-title">
+      <span class="section-label">Stock Operations</span>
+      <h2>Quick Actions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="action-grid">
+      <div class="action-card" id="actionViewStock">
+        <div class="action-card-icon action-icon-blue">👁️</div>
+        <h3>View All Stock</h3>
+        <p>Browse the complete inventory list, filter by category, and inspect individual item details.</p>
+        <div class="action-card-footer">
+          <button id="btnViewStock">View Inventory →</button>
+          <span class="action-badge" id="actionViewCount">10 items</span>
+        </div>
+      </div>
+      <div class="action-card" id="actionInsertStock">
+        <div class="action-card-icon action-icon-green">➕</div>
+        <h3>Insert New Stock</h3>
+        <p>Add fresh inventory items to the database with name, quantity, category, and unit price.</p>
+        <div class="action-card-footer">
+          <button id="btnInsertStock" class="btn-green">Add Item →</button>
+          <span class="action-badge">Last added: 2h ago</span>
+        </div>
+      </div>
+      <div class="action-card" id="actionUpdateStock">
+        <div class="action-card-icon action-icon-yellow">✏️</div>
+        <h3>Update Stock</h3>
+        <p>Modify existing stock records — update quantities, prices, or supplier information instantly.</p>
+        <div class="action-card-footer">
+          <button id="btnUpdateStock" class="btn-yellow">Edit Records →</button>
+          <span class="action-badge">3 pending</span>
+        </div>
+      </div>
+      <div class="action-card" id="actionDeleteStock">
+        <div class="action-card-icon action-icon-red">🗑️</div>
+        <h3>Delete Stock</h3>
+        <p>Remove discontinued or expired inventory entries safely with a confirmation step.</p>
+        <div class="action-card-footer">
+          <button id="btnDeleteStock" class="btn-red">Remove Item →</button>
+          <span class="action-badge badge-red">⚠ Irreversible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="dash-section">
+    <div class="text-center dash-section-title">
+      <span class="section-label">Analytics</span>
+      <h2>Graphical Stock Overview</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card" id="chartBarCard">
+        <div class="chart-card-header">
+          <h3>Stock by Category</h3>
+          <span class="section-label">Units in inventory</span>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartBar"></canvas></div>
+      </div>
+      <div class="chart-card" id="chartDoughnutCard">
+        <div class="chart-card-header">
+          <h3>Stock Value Distribution</h3>
+          <span class="section-label">By category %</span>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartDoughnut"></canvas></div>
+      </div>
+      <div class="chart-card chart-card-wide" id="chartLineCard">
+        <div class="chart-card-header">
+          <h3>Monthly Stock Movement</h3>
+          <span class="section-label">Items added vs removed — last 6 months</span>
+        </div>
+        <div class="chart-wrapper chart-wrapper-tall"><canvas id="chartLine"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK TABLE -->
+  <section class="dash-section">
+    <div class="text-center dash-section-title">
+      <span class="section-label">Inventory Records</span>
+      <h2>Current Stock Table</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="table-controls">
+      <input type="text" id="stockSearch" placeholder="🔍  Search by name or category…" />
+      <div class="select-container">
+        <select id="stockCategoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Beverages">Beverages</option>
+          <option value="Proteins">Proteins</option>
+          <option value="Produce">Produce</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Dry Goods">Dry Goods</option>
+          <option value="Spices">Spices</option>
+          <option value="Desserts">Desserts</option>
+        </select>
+      </div>
+      <button id="stockExportBtn" class="btn-outline">⬇ Export CSV</button>
+    </div>
+    <div class="table-container">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Total Value</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="stockTableBody"></tbody>
+      </table>
+    </div>
+    <div class="table-footer-info">
+      <span id="tableRowCount"></span>
+    </div>
+  </section>
+
+  <!-- BOTTOM PANELS -->
+  <section class="dash-section">
+    <div class="dash-bottom-grid">
+
+      <div class="dash-panel" id="dashQuickLinks">
+        <h3>⚡ Quick Links</h3>
+        <ul class="quick-links-list">
+          <li><a href="booking.html" id="qlBooking">📅 View Today's Reservations</a></li>
+          <li><a href="menu.html" id="qlMenu">🍽 Manage Menu Items</a></li>
+          <li><a href="reviews.html" id="qlReviews">⭐ Moderate Customer Reviews</a></li>
+          <li><a href="gallery.html" id="qlGallery">🖼 Update Photo Gallery</a></li>
+          <li><a href="../index.html" id="qlHome">🏠 Go to Main Website</a></li>
+          <li><a href="#" id="qlPrintReport" onclick="window.print(); return false;">🖨 Print Stock Report</a></li>
+        </ul>
+      </div>
+
+      <div class="dash-panel" id="dashActivityFeed">
+        <h3>🕐 Recent Activity</h3>
+        <ul class="activity-list" id="activityList">
+          <li class="activity-item">
+            <span class="activity-dot dot-green"></span>
+            <div><strong>Salmon Fillet</strong> restocked (+20 kg)<span class="activity-time">2 hours ago</span></div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-dot dot-yellow"></span>
+            <div><strong>Truffle Oil</strong> quantity updated<span class="activity-time">4 hours ago</span></div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-dot dot-red"></span>
+            <div><strong>Expired Cream</strong> removed from stock<span class="activity-time">Yesterday</span></div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-dot dot-green"></span>
+            <div><strong>Wagyu Beef</strong> new batch added (+15 kg)<span class="activity-time">Yesterday</span></div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-dot dot-yellow"></span>
+            <div><strong>Pasta (Tagliatelle)</strong> low stock alert triggered<span class="activity-time">2 days ago</span></div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-dot dot-green"></span>
+            <div><strong>Pecorino Romano</strong> added to inventory<span class="activity-time">3 days ago</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dash-panel dash-panel-alert" id="dashAlerts">
+        <h3>🚨 Low Stock Alerts</h3>
+        <ul class="alert-list" id="alertList"></ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="stockModal">
+    <div class="modal-box" id="stockModalBox">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="dashToast"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h1>🍽 La Bella Cucina</h1>
+        <p>Fine dining experience crafted with love. Where every meal becomes a cherished memory.</p>
+      </div>
+      <div>
+        <h2>Quick Links</h2>
+        <a href="../index.html">Home</a>
+        <a href="menu.html">Our Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="booking.html">Book a Table</a>
+      </div>
+      <div>
+        <h2>Opening Hours</h2>
+        <p>Monday – Thursday: 12pm – 10pm</p>
+        <p>Friday – Saturday: 12pm – 11:30pm</p>
+        <p>Sunday: 1pm – 9pm</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p>📍 42 Gourmet Lane, Culinary District</p>
+        <p>📞 +1 (555) 867-5309</p>
+        <p>✉️ hello@labellacucina.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 La Bella Cucina. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../jsFile/jsFunctions.js"></script>
+</body>
+</html>
